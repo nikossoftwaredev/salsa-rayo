@@ -21,7 +21,6 @@ const NADA: SongWord = { meaning: "τίποτα" };
 const MAS_ELSE: SongWord = { meaning: "πιο, περισσότερο", here: "«nada más»: τίποτα άλλο" };
 const SUENO: SongWord = { meaning: "όνειρο, ύπνος", here: "όνειρο" };
 const NINEZ: SongWord = { meaning: "παιδική ηλικία", here: "παιδικότητα, αθωότητα" };
-const SIEMPRE: SongWord = { meaning: "πάντα" };
 
 const veces: SongLine = {
   es: "A veces tengo ganas de volver a verte",
@@ -66,7 +65,6 @@ const perder: SongLine = {
   words: {
     a: { meaning: "σε, προς", here: "«a veces»: κάποιες φορές" },
     veces: { base: "vez", meaning: "φορά", here: "«a veces»: κάποιες φορές" },
-    vida: { meaning: "ζωή" },
     hay: { base: "haber", meaning: "υπάρχει", here: "«hay que»: πρέπει να" },
     que: { meaning: "που, ότι", here: "«hay que»: πρέπει να" },
     perder: { meaning: "χάνω", here: "να χάσεις" },
@@ -215,7 +213,6 @@ const ilusion: SongLine = {
   el: "Γιατί εσύ είσαι, πάντα εσύ, που μου κλέβεις τη λαχτάρα",
   words: {
     eres: { base: "ser", meaning: "είμαι", here: "είσαι" },
-    siempre: SIEMPRE,
     quien: { meaning: "ποιος, αυτός που", here: "αυτός που" },
     se: { meaning: "τον εαυτό του (αυτοπαθής αντωνυμία)", here: "μέρος του «robarse»: κλέβει για τον εαυτό του" },
     roba: { base: "robar", meaning: "κλέβω", here: "κλέβει" },
@@ -246,7 +243,6 @@ const robar: SongLine = {
     amarte: { base: "amar + te", meaning: "να σε αγαπήσω" },
     a: A_OBJECT,
     ti: { meaning: "εσένα" },
-    siempre: SIEMPRE,
     robar: { meaning: "κλέβω", here: "να κλέψω" },
     tu: TU_YOUR,
     corazón: CORAZON,

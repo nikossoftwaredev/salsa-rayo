@@ -130,7 +130,6 @@ export const rebelionLyrics: SongLine[] = [
     el: "Και λέει έτσι",
     words: {
       dice: { base: "decir", meaning: "λέω", here: "λέει" },
-      así: { meaning: "έτσι" },
     },
   },
   uh,

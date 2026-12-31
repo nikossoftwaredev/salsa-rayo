@@ -30,6 +30,9 @@ export const COMMON_WORDS: Record<string, SongWord> = {
   quiero: { base: "querer", meaning: "θέλω, αγαπώ", here: "θέλω" },
   tú: { meaning: "εσύ" },
   uh: { meaning: "ου! (επιφώνημα)" },
+  así: { meaning: "έτσι" },
+  siempre: { meaning: "πάντα" },
+  vida: { meaning: "ζωή" },
 };
 
 /** The "a" before a person, which has no translation of its own */

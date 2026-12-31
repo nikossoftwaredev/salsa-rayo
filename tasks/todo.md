@@ -29,3 +29,5 @@ Lyrics are copyrighted: only add text the school has the right to publish.
 - Second song "Un sueño y nada más": no lyric video, so line times come from the video's automatic
   captions (one per two rows) and lines in between are estimated
 - Tried in Chrome at desktop and phone size, not on a real phone and not by ear
+- Third song "La vida es un carnaval": the school's video is a still cover, so line times come from
+  the official lyric video of the same recording, shifted by the 0.46s between the two
