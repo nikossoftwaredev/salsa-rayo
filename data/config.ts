@@ -9,6 +9,7 @@ export const headerLinks = [
   { path: `/#gallery`, text: { en: "Gallery", el: "Gallery", es: "Galería" } },
   { path: `/faq`, text: { en: "FAQ", el: "FAQ", es: "FAQ" } },
   { path: `/orishas`, text: { en: "Orishas", el: "Orishas", es: "Orishas" } },
+  { path: `/letras`, text: { en: "Letras", el: "Letras", es: "Letras" } },
   { path: `/blog`, text: { en: "Blog", el: "Blog", es: "Blog" } },
 ];
 

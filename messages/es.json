@@ -1,4 +1,33 @@
 {
+  "Letras": {
+    "title": "Letras",
+    "metaTitle": "Letras - Español con Salsa",
+    "subtitle": "Aprende español con canciones de salsa (traducciones en griego)",
+    "hint": "Toca una palabra para traducirla, o una línea para ir a ese momento del video.",
+    "sync": "Sincronizar letra",
+    "mark": "Empieza ahora",
+    "syncHint": "Pulsa el botón cuando empiece la línea resaltada. Toca una línea para repetirla.",
+    "saveSync": "Guardar sincronización",
+    "cancel": "Cancelar",
+    "tabLyrics": "Traducción",
+    "tabStory": "Historia",
+    "replay": "Repetir la línea",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "speak": "Escuchar la línea",
+    "info": "Información",
+    "playLine": "Reproducir desde aquí",
+    "inContext": "En esta frase",
+    "save": "Guardar palabra",
+    "saved": "Guardada",
+    "signInToSave": "Inicia sesión para guardar",
+    "signInHint": "Inicia sesión para guardar palabras.",
+    "error": "Algo salió mal. Inténtalo de nuevo.",
+    "myWords": "Mis palabras",
+    "noWords": "Todavía no has guardado palabras.",
+    "remove": "Quitar palabra",
+    "back": "Todas las canciones"
+  },
   "HomePage": {
     "title": "Bienvenido a Salsa Rayo",
     "description": "Aprende a bailar salsa con nosotros"

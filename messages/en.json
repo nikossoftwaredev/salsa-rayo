@@ -1,4 +1,33 @@
 {
+  "Letras": {
+    "title": "Letras",
+    "metaTitle": "Letras - Spanish through Salsa",
+    "subtitle": "Learn Spanish through salsa songs (translations in Greek)",
+    "hint": "Tap a word for its translation, or a line to jump there in the video.",
+    "sync": "Sync lyrics",
+    "mark": "Starts now",
+    "syncHint": "Press the button the moment the highlighted line starts. Tap a line to redo it.",
+    "saveSync": "Save sync",
+    "cancel": "Cancel",
+    "tabLyrics": "Translation",
+    "tabStory": "Story",
+    "replay": "Replay the line",
+    "play": "Play",
+    "pause": "Pause",
+    "speak": "Hear the line",
+    "info": "Info",
+    "playLine": "Play from here",
+    "inContext": "In this sentence",
+    "save": "Save word",
+    "saved": "Saved",
+    "signInToSave": "Sign in to save",
+    "signInHint": "Sign in to save words.",
+    "error": "Something went wrong. Please try again.",
+    "myWords": "My words",
+    "noWords": "You have not saved any words yet.",
+    "remove": "Remove word",
+    "back": "All songs"
+  },
   "HomePage": {
     "title": "Welcome to Salsa Rayo",
     "description": "Learn salsa dancing with us"

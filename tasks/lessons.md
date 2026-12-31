@@ -70,3 +70,30 @@ Rules and patterns captured from user corrections. Review at session start.
 **Rule**: Any call to a paid external API (Google Places/Maps, LLM APIs, etc.) gets `unstable_cache` with `revalidate: 86400` (24h) minimum unless the data genuinely needs to be fresher.
 **Rule**: NEVER put paid-API fetchers in a `"use server"` file unless a client component truly needs them - a server action is a public unauthenticated endpoint; attackers can spam it with unique args to bypass the cache and rack up charges. Keep them as plain server-only functions imported by server components.
 **Rule**: When adding any metered/billable integration, state the expected call volume and cache TTL explicitly in the PR/summary so the cost is a conscious decision.
+
+## Test In A Browser Before Handing Over
+
+**Mistake**: Reported a feature as done on tsc/lint only and asked the user to do the testing. The embedded video did not even play.
+**Rule**: When the user asks for testing, run it end to end (DB, dev server, real clicks) instead of listing steps for them.
+**Rule**: A 200 from YouTube oEmbed does not mean a video plays in an embed. Play it in a browser.
+**Rule**: Automated browsers stop some YouTube videos at 1:00. Check in an ordinary Chrome window before blaming the code.
+
+## A Player Must Work Without Setup And Never Hide Text
+
+**Mistake**: Lyrics only followed the video after an admin tapped all 81 lines by hand, and the desktop video was sticky over a scrolling page, so lyrics showed behind it.
+**Rule**: Ship the data a feature needs (here the line times). A manual tool is for fine-tuning, not a precondition.
+**Rule**: Next to a video, give the text its own scrolling box. Do not pin the video over a scrolling page.
+**Rule**: Following a video includes dragging it while paused, not only playback.
+
+## Look At What The Test Claims To Check
+
+**Mistake**: A layout was handed over after checks that never looked at it the way the user did, and a seek test passed although its click had missed.
+**Rule**: Open the screenshots and read them before saying something looks right.
+**Rule**: A test that performs an action must assert the action happened before asserting its effect.
+**Rule**: A tiny cross-origin iframe in DevTools phone emulation with pixel ratio above 1 is the emulator. Compare with a bare embed before changing layout. Proof for a real phone: launch Chrome with `--force-device-scale-factor=3`.
+
+## Test The Whole Page, Not Only The Component
+
+**Mistake**: The song page passed its tests while the mouse wheel scrolled it down to the footer and the video off screen. No test ever scrolled the page or tried a short or tall window.
+**Rule**: For a full screen view, turn the wheel over every area at several window sizes, short and tall, and assert the page stays at 0.
+**Rule**: Delete the test browser profile after editing code. A cached old bundle gives false hydration errors.

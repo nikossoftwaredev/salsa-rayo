@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { signOut, useSession } from "next-auth/react";
 import { getInitials } from "@/lib/format";
-import { Home, LogIn, LogOut, User, Calendar, Images, HelpCircle, Newspaper, ShieldCheck, Info, DollarSign, Menu, Pencil, Orbit } from "lucide-react";
+import { Home, LogIn, LogOut, User, Calendar, Images, HelpCircle, Newspaper, ShieldCheck, Info, DollarSign, Menu, Pencil, Orbit, Music } from "lucide-react";
 import { EditProfileSheet } from "@/components/EditProfileSheet";
 import { SignInDialog } from "@/components/SignInDialog";
 import { usePathname } from "next/navigation";
@@ -34,6 +34,7 @@ const NAV_ICONS: Record<string, ReactNode> = {
   "/#gallery": <Images className="size-4" />,
   "/faq": <HelpCircle className="size-4" />,
   "/orishas": <Orbit className="size-4" />,
+  "/letras": <Music className="size-4" />,
   "/blog": <Newspaper className="size-4" />,
 };
 

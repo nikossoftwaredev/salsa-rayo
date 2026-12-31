@@ -52,6 +52,34 @@ model User {
   accounts      Account[]
   sessions      Session[]
   student       Student?
+  savedWords    SavedWord[]
+}
+
+// Start time in seconds of each lyrics line, tapped in by an admin
+model SongTiming {
+  songSlug  String   @id
+  youtubeId String
+  // Lines the song had when tapped. Adding or removing a line voids the timing
+  lineCount Int
+  starts    Float[]
+  updatedAt DateTime @updatedAt
+}
+
+// A word a user saved from a song, copied so it survives edits to the song file
+model SavedWord {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  songSlug  String
+  word      String
+  base      String
+  meaning   String
+  here      String
+  lineEs    String
+  lineEl    String
+  createdAt DateTime @default(now())
+
+  @@unique([userId, songSlug, word])
 }
 
 model Student {

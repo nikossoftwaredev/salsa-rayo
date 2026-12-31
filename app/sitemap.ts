@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { SONGS } from '@/data/songs'
 import { getAllSlugs, getPostBySlug } from '@/lib/blog'
 
 const BASE_URL = 'https://www.salsarayo.com'
@@ -7,7 +8,8 @@ const BLOG_LOCALES = ['en', 'el'] as const
 
 const sitemap = (): MetadataRoute.Sitemap => {
   const now = new Date()
-  const staticPaths = ['', '/services', '/xorografia-gamou', '/pricing', '/gallery', '/blog', '/faq', '/orishas', '/bachata']
+  const songPaths = SONGS.map(song => `/letras/${song.slug}`)
+  const staticPaths = ['', '/services', '/xorografia-gamou', '/pricing', '/gallery', '/blog', '/faq', '/orishas', '/bachata', '/letras', ...songPaths]
 
   const staticRoutes = staticPaths.map(path => ({
     url: `${BASE_URL}/en${path}`,

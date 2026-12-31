@@ -162,6 +162,12 @@ html body[data-scroll-locked] {
   padding-right: 0 !important;
 }
 
+/* A player page is one screen high. Without the footer there is nothing to
+   scroll to, so the video can never be scrolled out of view */
+body:has([data-player]) footer {
+  display: none;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
