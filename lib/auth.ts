@@ -3,12 +3,21 @@ import GoogleProvider from "next-auth/providers/google";
 import EmailProvider from "next-auth/providers/email";
 import { PrismaAdapter } from "@auth/prisma-adapter";
 import nodemailer from "nodemailer";
-import { prisma } from "@/lib/db";
+import { prisma, Prisma } from "@/lib/db";
 import { isAdminEmail } from "@/lib/admin/config";
 import { MAIL, BUSINESS_NAME } from "@/data/config";
 import { orishas } from "@/data/orishas";
 
 const ORISHA_AVATARS = orishas.map((o) => o.image);
+
+const STUDENT_INCLUDE = {
+  subscriptions: {
+    where: { isActive: true },
+    orderBy: { expiresAt: "desc" },
+    take: 1,
+    select: { expiresAt: true },
+  },
+} satisfies Prisma.StudentInclude;
 
 const transporter = nodemailer.createTransport({
   service: "gmail",
@@ -72,21 +81,20 @@ export const authOptions: NextAuthOptions = {
 
         let student = await prisma.student.findUnique({
           where: { userId: user.id },
-          include: {
-            subscriptions: {
-              where: { isActive: true },
-              orderBy: { expiresAt: "desc" },
-              take: 1,
-              select: { expiresAt: true },
-            },
-          },
+          include: STUDENT_INCLUDE,
         });
 
         const googleImage = (user as { image?: string }).image || null;
 
+        // A page and its layout both ask for the session, so on the first sign-in
+        // several calls get here at once. Each step below must be safe to repeat.
         if (!student) {
+          // A row another call has just linked comes first, then the oldest unlinked one
           const studentByEmail = user.email
-            ? await prisma.student.findFirst({ where: { email: user.email, userId: null } })
+            ? await prisma.student.findFirst({
+                where: { email: user.email, OR: [{ userId: null }, { userId: user.id }] },
+                orderBy: [{ userId: { sort: "asc", nulls: "last" } }, { createdAt: "asc" }],
+              })
             : null;
 
           // Derive name from email if provider didn't give one (e.g. email magic link)
@@ -104,32 +112,23 @@ export const authOptions: NextAuthOptions = {
                 userId: user.id,
                 ...(!studentByEmail.avatarImage && googleImage ? { avatarImage: googleImage } : {}),
               },
-              include: {
-                subscriptions: {
-                  where: { isActive: true },
-                  orderBy: { expiresAt: "desc" },
-                  take: 1,
-                  select: { expiresAt: true },
-                },
-              },
+              include: STUDENT_INCLUDE,
             });
           } else {
             session.user.isNewUser = true;
-            student = await prisma.student.create({
+            // skipDuplicates is ON CONFLICT DO NOTHING: losing the race is not an error
+            await prisma.student.createMany({
               data: {
                 userId: user.id,
                 name: derivedName,
                 email: user.email || "",
                 avatarImage: googleImage || ORISHA_AVATARS[Math.floor(Math.random() * ORISHA_AVATARS.length)],
               },
-              include: {
-                subscriptions: {
-                  where: { isActive: true },
-                  orderBy: { expiresAt: "desc" },
-                  take: 1,
-                  select: { expiresAt: true },
-                },
-              },
+              skipDuplicates: true,
+            });
+            student = await prisma.student.findUniqueOrThrow({
+              where: { userId: user.id },
+              include: STUDENT_INCLUDE,
             });
           }
         }
