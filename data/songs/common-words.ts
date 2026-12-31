@@ -27,5 +27,13 @@ export const COMMON_WORDS: Record<string, SongWord> = {
   oye: { base: "oír", meaning: "ακούω", here: "άκου!" },
   porque: { meaning: "γιατί, επειδή" },
   que: { meaning: "που, ότι" },
+  quiero: { base: "querer", meaning: "θέλω, αγαπώ", here: "θέλω" },
+  tú: { meaning: "εσύ" },
   uh: { meaning: "ου! (επιφώνημα)" },
+};
+
+/** The "a" before a person, which has no translation of its own */
+export const A_OBJECT: SongWord = {
+  meaning: "σε, προς",
+  here: "δείχνει ποιον αφορά η πράξη, δεν μεταφράζεται",
 };

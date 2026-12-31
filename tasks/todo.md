@@ -26,4 +26,6 @@ Lyrics are copyrighted: only add text the school has the right to publish.
 - The song page is exactly one screen: no footer (`data-player` in globals.css), only the list
   scrolls, the video shrinks on short windows
 - Story tab is plain Greek text. No settings tab
+- Second song "Un sueño y nada más": no lyric video, so line times come from the video's automatic
+  captions (one per two rows) and lines in between are estimated
 - Tried in Chrome at desktop and phone size, not on a real phone and not by ear

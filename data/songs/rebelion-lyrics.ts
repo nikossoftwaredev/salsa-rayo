@@ -1,4 +1,5 @@
 import type { SongLine, SongWord } from "@/types/song";
+import { A_OBJECT } from "./common-words";
 
 // Transcript as provided by the school, in the same order. Only spelling was
 // fixed (accents, "rebela"). Repeated lines are defined once and reused.
@@ -22,10 +23,6 @@ const PEGUE: SongWord = {
 const LE_HER: SongWord = {
   meaning: "του, της, σας",
   here: "την (προαναγγέλλει ποια δέχεται την πράξη)",
-};
-const A_OBJECT: SongWord = {
-  meaning: "σε, προς",
-  here: "δείχνει ποιον αφορά η πράξη, δεν μεταφράζεται",
 };
 const LA_ACC: SongWord = { meaning: "η (άρθρο θηλυκού)", here: "τη" };
 const EL_ALMA: SongWord = {
@@ -108,7 +105,6 @@ export const rebelionLyrics: SongLine[] = [
     es: "Quiero contarle mi hermano un pedacito de la historia negra",
     el: "Θέλω να σου πω, αδερφέ μου, ένα κομματάκι της μαύρης ιστορίας",
     words: {
-      quiero: { base: "querer", meaning: "θέλω, αγαπώ", here: "θέλω" },
       contarle: { base: "contar + le", meaning: "διηγούμαι σε κάποιον", here: "να σου διηγηθώ" },
       hermano: { meaning: "αδερφός", here: "αδερφέ" },
       pedacito: { base: "pedazo", meaning: "κομμάτι (-ito: υποκοριστικό)", here: "κομματάκι" },
@@ -561,7 +557,7 @@ export const rebelionLyrics: SongLine[] = [
   {
     es: "Y tú también",
     el: "Κι εσύ το ίδιο",
-    words: { tú: { meaning: "εσύ" }, también: { meaning: "επίσης, κι αυτός", here: "επίσης" } },
+    words: { también: { meaning: "επίσης, κι αυτός", here: "επίσης" } },
   },
   uh,
   noLePegueALaNegra,
